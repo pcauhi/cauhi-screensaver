@@ -1,0 +1,72 @@
+name: CauhiScreenSaver
+options:
+  bundleIdPrefix: com.cauhi
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.2.1"
+    CURRENT_PROJECT_VERSION: "7"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: NO
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    # Apple silicon only: the renderer uses Float16, which Intel macOS lacks.
+    ARCHS: arm64
+  configs:
+    Release:
+      # Strip debug symbols, so a release build never carries the builder's
+      # folder paths.
+      DEPLOYMENT_POSTPROCESSING: YES
+      STRIP_INSTALLED_PRODUCT: YES
+      STRIP_STYLE: non-global
+targets:
+  Cauhi:
+    type: bundle
+    platform: macOS
+    sources:
+      - path: Shared
+      - path: Resources
+        buildPhase: resources
+      - path: Saver/Thumbnail
+        buildPhase: resources
+      # Compiled at runtime (no Metal toolchain needed to build).
+      - path: Shaders
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_NAME: "Cauhi"
+        PRODUCT_MODULE_NAME: Cauhi
+        PRODUCT_BUNDLE_IDENTIFIER: com.cauhi.screensaver
+        WRAPPER_EXTENSION: saver
+        INFOPLIST_FILE: Saver/Info.plist
+        INSTALL_PATH: "$(HOME)/Library/Screen Savers"
+        SKIP_INSTALL: YES
+        # Keep thumbnail.png and thumbnail@2x.png as System Settings expects.
+        COMBINE_HIDPI_IMAGES: NO
+    dependencies:
+      - sdk: ScreenSaver.framework
+      - sdk: Metal.framework
+  CauhiSaverPreview:
+    type: application
+    platform: macOS
+    sources:
+      - path: Shared
+      - path: Host
+      - path: Resources
+        buildPhase: resources
+      - path: Shaders
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_NAME: CauhiSaverPreview
+        PRODUCT_BUNDLE_IDENTIFIER: com.cauhi.screensaver.preview
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Cauhi Saver Preview
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+    dependencies:
+      - sdk: ScreenSaver.framework
+      - sdk: Metal.framework

@@ -1,0 +1,543 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		07DD567170EF980D0A2E2EC3 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F7BAC9CCFC804F1D5C93E8AE /* Metal.framework */; };
+		08A2E8E677128AB3150BE6C4 /* ScreenSaver.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0D269668E5CC1956A4EB7C60 /* ScreenSaver.framework */; };
+		16CDD01E5BAC4A5A70E57541 /* ScreenSaver.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0D269668E5CC1956A4EB7C60 /* ScreenSaver.framework */; };
+		16EDBC3BA2D7E5065D0E7A3C /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F7BAC9CCFC804F1D5C93E8AE /* Metal.framework */; };
+		20BC0E26D71247909D7FFF8F /* ConfigureSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28A8DB78B9CC0FF6E754E8CA /* ConfigureSheet.swift */; };
+		21D6C04C6215C37EC7DA5309 /* DigitField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F719A1066EA4FFE7616376D /* DigitField.swift */; };
+		368E8030AF8ACA2D27ABE67D /* FieldShader.metalsrc in Resources */ = {isa = PBXBuildFile; fileRef = 285D62A0EDE8F81EBC554999 /* FieldShader.metalsrc */; };
+		3E1BD64F531DFEEED223E8B9 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F33A9F89501896AF809996B5 /* Settings.swift */; };
+		43A8FB4C259914FFF8E1C1E4 /* Renderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD2A542EB36D5E5E684CEF7 /* Renderer.swift */; };
+		55349FB570B5B527990619A8 /* JetBrainsMono-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 19CC32230F500287FC6D0953 /* JetBrainsMono-OFL.txt */; };
+		6BFA40A38F9493C1FA971831 /* GlyphAtlas.swift in Sources */ = {isa = PBXBuildFile; fileRef = C72C0AC548667CCB4444B09A /* GlyphAtlas.swift */; };
+		6DEDF0ED1A4E12A92B9C0098 /* GlyphAtlas.swift in Sources */ = {isa = PBXBuildFile; fileRef = C72C0AC548667CCB4444B09A /* GlyphAtlas.swift */; };
+		71AFD787273F478BE413736D /* Renderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD2A542EB36D5E5E684CEF7 /* Renderer.swift */; };
+		7A9B4B7049077E0B8F706588 /* CauhiSaverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFCCBF66FD62D6AD8E635233 /* CauhiSaverView.swift */; };
+		89A9A83314EC77262B12CE6E /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8610047A51CFD2FCA009266 /* main.swift */; };
+		93A56ACF747B9FD5F0D1225E /* thumbnail@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C50DED8F41BECB055F0BE929 /* thumbnail@2x.png */; };
+		94CBFEC9B7348E7FF5074BBA /* ConfigureSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28A8DB78B9CC0FF6E754E8CA /* ConfigureSheet.swift */; };
+		A04994B57CB36976F82CFF94 /* DigitField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F719A1066EA4FFE7616376D /* DigitField.swift */; };
+		A3F1CEFEA5BFEFB841D75B4E /* JetBrainsMono-latin.woff2 in Resources */ = {isa = PBXBuildFile; fileRef = B0B0D4E6E9A052C9CC3E7FD2 /* JetBrainsMono-latin.woff2 */; };
+		B19E646AAE18165B1C2C8E92 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F33A9F89501896AF809996B5 /* Settings.swift */; };
+		BC714C11C8C874857143487E /* thumbnail.png in Resources */ = {isa = PBXBuildFile; fileRef = 7610CC2D9B99E3A1744532B8 /* thumbnail.png */; };
+		C96FC4AD2FA4AD79FF88C052 /* FieldShader.metalsrc in Resources */ = {isa = PBXBuildFile; fileRef = 285D62A0EDE8F81EBC554999 /* FieldShader.metalsrc */; };
+		CE1440E723C5CE0B37F75D31 /* JetBrainsMono-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 19CC32230F500287FC6D0953 /* JetBrainsMono-OFL.txt */; };
+		FAB3DA12D1C13630CE6C04EC /* JetBrainsMono-latin.woff2 in Resources */ = {isa = PBXBuildFile; fileRef = B0B0D4E6E9A052C9CC3E7FD2 /* JetBrainsMono-latin.woff2 */; };
+		FEADCB5996D4B376B703FC20 /* CauhiSaverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFCCBF66FD62D6AD8E635233 /* CauhiSaverView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0D269668E5CC1956A4EB7C60 /* ScreenSaver.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ScreenSaver.framework; path = System/Library/Frameworks/ScreenSaver.framework; sourceTree = SDKROOT; };
+		19CC32230F500287FC6D0953 /* JetBrainsMono-OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "JetBrainsMono-OFL.txt"; sourceTree = "<group>"; };
+		285D62A0EDE8F81EBC554999 /* FieldShader.metalsrc */ = {isa = PBXFileReference; path = FieldShader.metalsrc; sourceTree = "<group>"; };
+		28A8DB78B9CC0FF6E754E8CA /* ConfigureSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigureSheet.swift; sourceTree = "<group>"; };
+		2C67580E479CE3CBF83299AA /* Cauhi.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Cauhi.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
+		3AD2A542EB36D5E5E684CEF7 /* Renderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Renderer.swift; sourceTree = "<group>"; };
+		6F719A1066EA4FFE7616376D /* DigitField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DigitField.swift; sourceTree = "<group>"; };
+		7610CC2D9B99E3A1744532B8 /* thumbnail.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = thumbnail.png; sourceTree = "<group>"; };
+		7F8AF44E553F7381CFCD72D4 /* CauhiSaverPreview.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CauhiSaverPreview.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AFCCBF66FD62D6AD8E635233 /* CauhiSaverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CauhiSaverView.swift; sourceTree = "<group>"; };
+		B0B0D4E6E9A052C9CC3E7FD2 /* JetBrainsMono-latin.woff2 */ = {isa = PBXFileReference; path = "JetBrainsMono-latin.woff2"; sourceTree = "<group>"; };
+		C50DED8F41BECB055F0BE929 /* thumbnail@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "thumbnail@2x.png"; sourceTree = "<group>"; };
+		C72C0AC548667CCB4444B09A /* GlyphAtlas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlyphAtlas.swift; sourceTree = "<group>"; };
+		E8610047A51CFD2FCA009266 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		F33A9F89501896AF809996B5 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
+		F7BAC9CCFC804F1D5C93E8AE /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = System/Library/Frameworks/Metal.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		BF7DD446994FC2B7366D94B4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				08A2E8E677128AB3150BE6C4 /* ScreenSaver.framework in Frameworks */,
+				16EDBC3BA2D7E5065D0E7A3C /* Metal.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CFDCCE15ECCC47776905F58C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				16CDD01E5BAC4A5A70E57541 /* ScreenSaver.framework in Frameworks */,
+				07DD567170EF980D0A2E2EC3 /* Metal.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5E470A3BF90C799CE200E3A5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2C67580E479CE3CBF83299AA /* Cauhi.bundle */,
+				7F8AF44E553F7381CFCD72D4 /* CauhiSaverPreview.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		810DA98D61B11838980A0130 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				F7BAC9CCFC804F1D5C93E8AE /* Metal.framework */,
+				0D269668E5CC1956A4EB7C60 /* ScreenSaver.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		9128DD76EDF62C4F7EC4EE16 /* Thumbnail */ = {
+			isa = PBXGroup;
+			children = (
+				7610CC2D9B99E3A1744532B8 /* thumbnail.png */,
+				C50DED8F41BECB055F0BE929 /* thumbnail@2x.png */,
+			);
+			path = Thumbnail;
+			sourceTree = "<group>";
+		};
+		9420810906200DE64A707EEE /* Host */ = {
+			isa = PBXGroup;
+			children = (
+				E8610047A51CFD2FCA009266 /* main.swift */,
+			);
+			path = Host;
+			sourceTree = "<group>";
+		};
+		99DDD5F9B900979DC61F940D /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				AFCCBF66FD62D6AD8E635233 /* CauhiSaverView.swift */,
+				28A8DB78B9CC0FF6E754E8CA /* ConfigureSheet.swift */,
+				6F719A1066EA4FFE7616376D /* DigitField.swift */,
+				C72C0AC548667CCB4444B09A /* GlyphAtlas.swift */,
+				3AD2A542EB36D5E5E684CEF7 /* Renderer.swift */,
+				F33A9F89501896AF809996B5 /* Settings.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		AB0195C0CAD37869E27294E9 /* Shaders */ = {
+			isa = PBXGroup;
+			children = (
+				285D62A0EDE8F81EBC554999 /* FieldShader.metalsrc */,
+			);
+			path = Shaders;
+			sourceTree = "<group>";
+		};
+		AB3890798788F5F0AD0D4F47 = {
+			isa = PBXGroup;
+			children = (
+				9420810906200DE64A707EEE /* Host */,
+				D4ADD31968BCE8D53DDBC269 /* Resources */,
+				CA9179D8BBF9CBDA4FF77728 /* Saver */,
+				AB0195C0CAD37869E27294E9 /* Shaders */,
+				99DDD5F9B900979DC61F940D /* Shared */,
+				810DA98D61B11838980A0130 /* Frameworks */,
+				5E470A3BF90C799CE200E3A5 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CA9179D8BBF9CBDA4FF77728 /* Saver */ = {
+			isa = PBXGroup;
+			children = (
+				9128DD76EDF62C4F7EC4EE16 /* Thumbnail */,
+			);
+			path = Saver;
+			sourceTree = "<group>";
+		};
+		D4ADD31968BCE8D53DDBC269 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B0B0D4E6E9A052C9CC3E7FD2 /* JetBrainsMono-latin.woff2 */,
+				19CC32230F500287FC6D0953 /* JetBrainsMono-OFL.txt */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9E529225915712E931CA9DD1 /* Cauhi */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4FB24F3F9C34166161397752 /* Build configuration list for PBXNativeTarget "Cauhi" */;
+			buildPhases = (
+				677BA28C517A9D9D8C59A2AB /* Sources */,
+				391AAC1242A9D187122F54B3 /* Resources */,
+				BF7DD446994FC2B7366D94B4 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Cauhi;
+			packageProductDependencies = (
+			);
+			productName = Cauhi;
+			productReference = 2C67580E479CE3CBF83299AA /* Cauhi.bundle */;
+			productType = "com.apple.product-type.bundle";
+		};
+		AC2C307DB21146FA66E1762C /* CauhiSaverPreview */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 500D709EE2EC87D0F90253C4 /* Build configuration list for PBXNativeTarget "CauhiSaverPreview" */;
+			buildPhases = (
+				E3D870A86E435814F0533963 /* Sources */,
+				96A6158B17517A18D9F2BAB7 /* Resources */,
+				CFDCCE15ECCC47776905F58C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CauhiSaverPreview;
+			packageProductDependencies = (
+			);
+			productName = CauhiSaverPreview;
+			productReference = 7F8AF44E553F7381CFCD72D4 /* CauhiSaverPreview.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2F66E72C68F03658179E797E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					9E529225915712E931CA9DD1 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					AC2C307DB21146FA66E1762C = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 27D3102591C1B78F7B94018E /* Build configuration list for PBXProject "CauhiScreenSaver" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = AB3890798788F5F0AD0D4F47;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5E470A3BF90C799CE200E3A5 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9E529225915712E931CA9DD1 /* Cauhi */,
+				AC2C307DB21146FA66E1762C /* CauhiSaverPreview */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		391AAC1242A9D187122F54B3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				368E8030AF8ACA2D27ABE67D /* FieldShader.metalsrc in Resources */,
+				CE1440E723C5CE0B37F75D31 /* JetBrainsMono-OFL.txt in Resources */,
+				A3F1CEFEA5BFEFB841D75B4E /* JetBrainsMono-latin.woff2 in Resources */,
+				BC714C11C8C874857143487E /* thumbnail.png in Resources */,
+				93A56ACF747B9FD5F0D1225E /* thumbnail@2x.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		96A6158B17517A18D9F2BAB7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C96FC4AD2FA4AD79FF88C052 /* FieldShader.metalsrc in Resources */,
+				55349FB570B5B527990619A8 /* JetBrainsMono-OFL.txt in Resources */,
+				FAB3DA12D1C13630CE6C04EC /* JetBrainsMono-latin.woff2 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		677BA28C517A9D9D8C59A2AB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7A9B4B7049077E0B8F706588 /* CauhiSaverView.swift in Sources */,
+				94CBFEC9B7348E7FF5074BBA /* ConfigureSheet.swift in Sources */,
+				21D6C04C6215C37EC7DA5309 /* DigitField.swift in Sources */,
+				6DEDF0ED1A4E12A92B9C0098 /* GlyphAtlas.swift in Sources */,
+				43A8FB4C259914FFF8E1C1E4 /* Renderer.swift in Sources */,
+				B19E646AAE18165B1C2C8E92 /* Settings.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E3D870A86E435814F0533963 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FEADCB5996D4B376B703FC20 /* CauhiSaverView.swift in Sources */,
+				20BC0E26D71247909D7FFF8F /* ConfigureSheet.swift in Sources */,
+				A04994B57CB36976F82CFF94 /* DigitField.swift in Sources */,
+				6BFA40A38F9493C1FA971831 /* GlyphAtlas.swift in Sources */,
+				71AFD787273F478BE413736D /* Renderer.swift in Sources */,
+				3E1BD64F531DFEEED223E8B9 /* Settings.swift in Sources */,
+				89A9A83314EC77262B12CE6E /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		180A2D07BE88FAD4D001CF5E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = NO;
+				INFOPLIST_FILE = Saver/Info.plist;
+				INSTALL_PATH = "$(HOME)/Library/Screen Savers";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cauhi.screensaver;
+				PRODUCT_MODULE_NAME = Cauhi;
+				PRODUCT_NAME = Cauhi;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				WRAPPER_EXTENSION = saver;
+			};
+			name = Release;
+		};
+		197B4680BCDD63EA974E6CE8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = NO;
+				INFOPLIST_FILE = Saver/Info.plist;
+				INSTALL_PATH = "$(HOME)/Library/Screen Savers";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cauhi.screensaver;
+				PRODUCT_MODULE_NAME = Cauhi;
+				PRODUCT_NAME = Cauhi;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				WRAPPER_EXTENSION = saver;
+			};
+			name = Debug;
+		};
+		59532A6ACD349CB86D3C7D3F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Cauhi Saver Preview";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cauhi.screensaver.preview;
+				PRODUCT_NAME = CauhiSaverPreview;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		9B955C9BA26BFE2228E00442 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Cauhi Saver Preview";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cauhi.screensaver.preview;
+				PRODUCT_NAME = CauhiSaverPreview;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		B5F422E9288A28B45110C008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 7;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEPLOYMENT_POSTPROCESSING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.2.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				STRIP_INSTALLED_PRODUCT = YES;
+				STRIP_STYLE = "non-global";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		B9CDAE4AF60D39E19FCBEC27 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 7;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.2.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		27D3102591C1B78F7B94018E /* Build configuration list for PBXProject "CauhiScreenSaver" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B9CDAE4AF60D39E19FCBEC27 /* Debug */,
+				B5F422E9288A28B45110C008 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4FB24F3F9C34166161397752 /* Build configuration list for PBXNativeTarget "Cauhi" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				197B4680BCDD63EA974E6CE8 /* Debug */,
+				180A2D07BE88FAD4D001CF5E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		500D709EE2EC87D0F90253C4 /* Build configuration list for PBXNativeTarget "CauhiSaverPreview" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				59532A6ACD349CB86D3C7D3F /* Debug */,
+				9B955C9BA26BFE2228E00442 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 2F66E72C68F03658179E797E /* Project object */;
+}

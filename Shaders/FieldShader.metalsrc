@@ -1,0 +1,83 @@
+// One full-screen pass: the page background (night with its violet glow, or
+// the light page colour), then the digit for whichever grid cell the pixel
+// is in. Blending is done on sRGB values, like the browser canvas does.
+
+#include <metal_stdlib>
+using namespace metal;
+
+struct Uniforms {
+    float2 size;        // drawable size in pixels
+    float  cell;        // grid cell in pixels (integer)
+    float  fieldAlpha;  // the site's fieldAlpha() for this look
+    uint   cols;
+    uint   rows;
+    uint   tile;        // glyph tile edge in pixels (== cell)
+    uint   glow;        // 1: draw the violet radial glow
+    float4 background;  // sRGB 0..1 (a unused)
+    float4 glowColor;   // sRGB 0..1, a = the glow's peak opacity
+    float  frame;       // frame counter, moves the dither
+};
+
+struct Cell {
+    half  bright;
+    uchar glyph;
+    uchar color;
+};
+
+struct VOut { float4 position [[position]]; };
+
+vertex VOut fullscreen(uint vid [[vertex_id]]) {
+    // One triangle that covers the screen.
+    float2 p = float2((vid << 1) & 2, vid & 2);
+    VOut o;
+    o.position = float4(p * 2.0 - 1.0, 0.0, 1.0);
+    return o;
+}
+
+constant float3 palette[6] = {
+    float3(0x79, 0x59, 0xF8) / 255.0,
+    float3(0xA7, 0x8B, 0xFA) / 255.0,
+    float3(0xC0, 0x84, 0xFC) / 255.0,
+    float3(0xE8, 0x79, 0xF9) / 255.0,
+    float3(0x60, 0xA5, 0xFA) / 255.0,
+    float3(0x5E, 0xEA, 0xD4) / 255.0,
+};
+
+// Tiny ordered noise so the glow does not band on a big screen.
+static float dither(float2 p, float frame) {
+    float n = fract(52.9829189 * fract(dot(p + frame * 7.0, float2(0.06711056, 0.00583715))));
+    return (n - 0.5) / 255.0;
+}
+
+fragment float4 field(VOut in [[stage_in]],
+                      constant Uniforms &u [[buffer(0)]],
+                      const device Cell *cells [[buffer(1)]],
+                      texture2d<float, access::read> glyphs [[texture(0)]]) {
+    float2 p = in.position.xy; // top-left origin, pixel centres at .5
+
+    float3 rgb = u.background.rgb;
+    if (u.glow != 0) {
+        // CSS: radial-gradient(55% 45% at 55% 42%, rgb(121 89 248 / 0.3), transparent 72%)
+        float2 c = u.size * float2(0.55, 0.42);
+        float2 r = u.size * float2(0.55, 0.45);
+        float t = length((p - c) / r);
+        float a = u.glowColor.a * saturate(1.0 - t / 0.72);
+        rgb = mix(rgb, u.glowColor.rgb, a);
+        rgb += dither(p, u.frame);
+    }
+
+    uint cx = uint(p.x / u.cell);
+    uint cy = uint(p.y / u.cell);
+    if (cx < u.cols && cy < u.rows) {
+        Cell cell = cells[cy * u.cols + cx];
+        float b = float(cell.bright);
+        if (b > 0.0) {
+            uint2 local = uint2(p - float2(cx, cy) * u.cell);
+            local = min(local, uint2(u.tile - 1));
+            float coverage = glyphs.read(uint2(uint(cell.glyph) * u.tile + local.x, local.y)).r;
+            float a = coverage * b * u.fieldAlpha;
+            rgb = mix(rgb, palette[min(uint(cell.color), 5u)], a);
+        }
+    }
+    return float4(rgb, 1.0);
+}
